@@ -1,0 +1,136 @@
+:root {
+  --fondo: #f4f5f2;
+  --panel: #fff;
+  --texto: #1f2933;
+  --texto-suave: #5b6670;
+  --borde: #cfd5d1;
+  --acento: #17624a;
+  --acento-suave: #e6f1ec;
+  --peligro: #a61b1b;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, sans-serif;
+  line-height: 1.45;
+}
+h1 {
+  margin: 0.5rem 0 1rem;
+  font-size: 1.4rem;
+}
+.titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-bottom: 1rem;
+}
+.titulo h1 {
+  margin: 0.5rem 0;
+}
+.panel {
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+form.panel,
+fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+  font-weight: 600;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+input,
+select,
+textarea,
+button,
+.boton {
+  /* Con menos de 16px, el iPhone amplía la página al tocar un campo. */
+  font: inherit;
+  font-size: 1rem;
+}
+input:not([type='radio'], [type='checkbox']),
+select,
+textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.6rem;
+  background: var(--panel);
+  color: inherit;
+  border: 1px solid #89938d;
+  border-radius: 6px;
+}
+input[type='radio'],
+input[type='checkbox'] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--acento);
+}
+button,
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  background: var(--panel);
+  color: var(--texto);
+  border: 1px solid #89938d;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.principal {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #fff;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #5aa98d;
+  outline-offset: 2px;
+}
+a {
+  color: var(--acento);
+}
+.error {
+  padding: 0.7rem 0.9rem;
+  background: #fdeeee;
+  color: var(--peligro);
+  border-radius: 6px;
+}
+.vacio {
+  color: var(--texto-suave);
+}
