@@ -22,4 +22,5 @@ RUN adduser -D app
 USER app
 COPY --from=backend /app/target/*.jar app.jar
 EXPOSE 8090
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# Ajustes para un servidor pequeño: solo el compilador rápido (C1) y el recolector que menos memoria gasta
+ENTRYPOINT ["java", "-XX:TieredStopAtLevel=1", "-XX:+UseSerialGC", "-Xss512k", "-jar", "app.jar"]

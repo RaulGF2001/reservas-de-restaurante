@@ -85,6 +85,13 @@ La imagen del `Dockerfile` incluye el backend y el frontend. Necesita PostgreSQL
 
 Con el perfil `demo`, **las mesas y las reservas se borran y se restauran** al arrancar y cada noche. No lo uses con datos reales.
 
+[`render.yaml`](render.yaml) prepara el despliegue gratuito en [Render](https://render.com), con la base de datos en [Neon](https://neon.com):
+
+1. En Neon, crea un proyecto con PostgreSQL 17 en Fráncfort y copia el servidor, la base, el usuario y la contraseña.
+2. En Render, elige **New > Blueprint**, conecta el repositorio y rellena las variables que pide. `DB_URL` tiene esta forma: `jdbc:postgresql://servidor/base?sslmode=require`.
+
+El plan gratuito de Render detiene la aplicación tras 15 minutos sin visitas, y la siguiente tarda un par de minutos en cargar.
+
 ## Documentación
 
 - [Decisiones técnicas](docs/DECISIONES.md): qué se eligió y por qué
