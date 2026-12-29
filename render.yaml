@@ -1,0 +1,23 @@
+# Despliegue de la demo en Render. Las variables con "sync: false" se piden al crear el servicio.
+services:
+  - type: web
+    name: reservas-restaurante
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: checksPass # solo si la CI ha pasado
+    healthCheckPath: /api/estado
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: demo
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DEMO_PASSWORD_ENCARGADO
+        sync: false
+      - key: DEMO_PASSWORD_CAMARERO
+        sync: false
