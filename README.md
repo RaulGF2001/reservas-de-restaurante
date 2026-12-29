@@ -4,7 +4,16 @@ Aplicación web para gestionar las mesas y reservas de un restaurante. Su objeti
 
 ![Reservas del día](docs/capturas/dia.png)
 
-> **Estado:** primera versión terminada, pendiente de publicar la demo.
+## Demo
+
+**[Abrir la demo](https://reservas-restaurante-4w5i.onrender.com)**. Si lleva un rato sin visitas, tarda un par de minutos en arrancar.
+
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Encargado | `encargado@example.com` | `encargado-demo` |
+| Camarero | `camarero@example.com` | `camarero-demo` |
+
+Los datos son ficticios y se restauran cada noche. No escribas datos personales reales.
 
 ## Qué hace
 
@@ -32,7 +41,7 @@ El servidor convierte ese error en un `409`, y la pantalla lo explica y ofrece l
 
 Java 21 · Spring Boot 4 · PostgreSQL 17 · Flyway · Vue 3 · Docker · Testcontainers · GitHub Actions
 
-## Probarlo
+## Probarlo en local
 
 Solo necesitas Docker:
 
@@ -74,7 +83,7 @@ cd frontend && npx vitest run
 
 ## Desplegar la demo
 
-La imagen del `Dockerfile` incluye el backend y el frontend. Necesita PostgreSQL 17 y HTTPS, y estas variables:
+La imagen del `Dockerfile` incluye el backend y el frontend. Necesita PostgreSQL 17 o 18 y HTTPS, y estas variables:
 
 | Variable | Valor |
 |---|---|
